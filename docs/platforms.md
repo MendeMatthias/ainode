@@ -42,11 +42,12 @@ given to the engine on Debian 13).
 code as the Mac app.
 
 - **Engine:** upstream's `btx-0.34.18-x86_64-linux-gnu.tar.gz` (pinned
-  `b5e5703e…e07d`, the final release, commit `6a971bc6`): `libexec/btx-modeld.real`,
-  bytes unmodified, plus the six libraries it needs from the release's `lib/`
-  (OpenSSL, SQLite, libgomp, zlib, zstd). Up to 0.9.4 it was v0.34.16; the
-  v0.34.18 helper needs the same glibc 2.38, GLIBCXX_3.4.32 and CXXABI_1.3.15
-  (read from the archive on 2026-12-20). The app starts it with `LD_LIBRARY_PATH=<engine>/lib`, exactly
+  `b5e5703e…e07d`, the final release, commit `6a971bc6`):
+  `libexec/btx-modeld.real`, bytes unmodified, plus the six libraries it
+  needs from the release's `lib/` (OpenSSL, SQLite, libgomp, zlib, zstd). Up
+  to 0.9.4 it was v0.34.16; the v0.34.18 helper needs the same glibc 2.38,
+  GLIBCXX_3.4.32 and CXXABI_1.3.15 (read from the archive on 2026-12-20).
+  The app starts it with `LD_LIBRARY_PATH=<engine>/lib`, exactly
   as upstream's own `bin/btx-modeld` wrapper does (`engine.rs` `helper_env`).
   New with v0.34.16: upstream no longer ships libstdc++ and libgcc_s, so the
   helper takes them from the computer and needs GLIBCXX_3.4.32 and

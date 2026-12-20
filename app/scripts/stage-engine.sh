@@ -227,7 +227,7 @@ for f in "$STAGE"/llama/*; do
 done
 
 # ── Install + prove ─────────────────────────────────────────────────────────
-# `engine` is what the app shows in Status ("BTX v0.34.16 engine, built by
+# `engine` is what the app shows in Status ("BTX v0.34.18 engine, built by
 # AInode from upstream's source"): the tag pinned above, never a second copy
 # kept by hand in the interface (engine.rs `bundled`, a test reads this line).
 jq -s --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --arg btx "$BTX_TAG" \

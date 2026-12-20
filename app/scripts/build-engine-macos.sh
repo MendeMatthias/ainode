@@ -11,8 +11,9 @@
 # Why this exists: upstream published no macOS archive for v0.34.16 (Linux
 # x86_64 only), so stage-engine.sh has nothing to take the Mac helper from.
 # (v0.34.18 has one again, btx-0.34.18-arm64-apple-darwin.tar.gz with
-# libexec/btx-modeld.real; moving the Mac to it is a step of its own.) stage-engine.sh runs this script when its cache holds no built
-# helper, and accepts the result only if its sha256 is the one pinned there.
+# libexec/btx-modeld.real; moving the Mac to it is a step of its own.)
+# stage-engine.sh runs this script when its cache holds no built helper, and
+# accepts the result only if its sha256 is the one pinned there.
 # It signs nothing. It builds one file, DIR/btx-modeld, and writes beside it
 # DIR/BUILD-MANIFEST.json (the tag, the commit, every input's sha256, the
 # toolchain, the flags, and every deviation from upstream's tree) and the two
