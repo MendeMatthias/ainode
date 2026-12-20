@@ -126,7 +126,7 @@ tar -xzf "$STAGE/wsl/rootfs.tar.gz" -C "$WORK/rootfs-check" --wildcards \
 rootfs_cxx=$(find "$WORK/rootfs-check" -name 'libstdc++.so.6.*' -type f | head -1)
 [ -n "$rootfs_cxx" ] || die "the rootfs's libstdc++.so.6 points at no file"
 for want in GLIBCXX_3.4.32 CXXABI_1.3.15; do
-  grep -aq "$want" "$rootfs_cxx" || die "the rootfs's libstdc++ lacks $want, which upstream's v0.34.16 helper needs"
+  grep -aq "$want" "$rootfs_cxx" || die "the rootfs's libstdc++ lacks $want, which upstream's helper needs (v0.34.16 and later)"
 done
 say "verified: the rootfs has libgcc_s and a libstdc++ with GLIBCXX_3.4.32 and CXXABI_1.3.15"
 record wsl/rootfs.tar.gz "$ROOTFS_URL" "$ROOTFS_SHA256" "Canonical's Ubuntu Base 24.04.5 tarball, bytes unmodified"
