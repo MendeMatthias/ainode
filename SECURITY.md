@@ -72,12 +72,15 @@ hear about it first.
   it serves nothing and accepts no connections. Its control socket is a unix
   socket in a 0700 directory owned by the user.
 - **The model host sees that an AInode is open.** While the app is open, its
-  engine (upstream v0.34.16) contacts the one host it knows every 5 seconds,
-  also when nothing is being downloaded: a post-quantum TLS handshake and one
-  request, about 12 KB down and 8 KB up each time. Measured 2026-11-23, two
-  ways: through the app, 24 visits in 120 s, 297,360 bytes from the host and
-  197,184 to it; helper alone through a counting forwarder, 12,366 and 8,266
-  bytes in each of 20 visits. Over a day that is roughly 350 MB of traffic.
+  engine (upstream v0.34.16, and v0.34.18 the same) contacts the one host it
+  knows every 5 seconds, also when nothing is being downloaded: a
+  post-quantum TLS handshake and one request, about 12 KB down and 8 KB up
+  each time. Measured 2026-11-23, two ways: through the app, 24 visits in
+  120 s, 297,360 bytes from the host and 197,184 to it; helper alone through
+  a counting forwarder, 12,366 and 8,266 bytes in each of 20 visits. Over a
+  day that is roughly 350 MB of traffic. v0.34.18 measured on 2026-12-20,
+  helper alone with AInode's flags and one loopback host: 23 connections in
+  120 s idle, every 5 to 6 s, as v0.34.16 in the same run.
   What the host learns from a visit:
   - this computer's IP address, for as long as AInode is open and not only
     during a download (measured: the connections);
@@ -94,12 +97,13 @@ hear about it first.
     not measured).
 
   The v0.34.15 engine made no such visits with AInode's settings (measured:
-  0 in 120 s). No engine setting stops them in v0.34.16 while the engine
-  knows a host (read: the loop runs for every helper). In AInode 0.9.0 the
-  visits record nothing: the engine keeps what a host says about itself only
-  when both sides name the same chain, and AInode does not name one (next
-  point). Reported upstream as
-  [btxchain/btx#946](https://github.com/btxchain/btx/issues/946).
+  0 in 120 s). No engine setting stops them in v0.34.16 or v0.34.18 while
+  the engine knows a host (read: the loop runs for every helper). In AInode
+  0.9.0 the visits record nothing: the engine keeps what a host says about
+  itself only when both sides name the same chain, and AInode does not name
+  one (next point). Reported upstream as
+  [btxchain/btx#946](https://github.com/btxchain/btx/issues/946), still open
+  on 2026-12-20.
 - **Other hosts can see an AInode during and shortly after a download.**
   While a model downloads, the engine asks the host it fetches from which
   other addresses have the model, and may fetch pieces from them. The engine
@@ -179,7 +183,7 @@ hear about it first.
   finished bundle (`app/scripts/check-bundle.sh`). On Linux and Windows the
   model helper is upstream's own file from upstream's release. On the Mac
   it is built by AInode from upstream's tag, the helper's sources untouched,
-  because upstream publishes no Mac file since v0.34.16; the build is
+  because upstream published no Mac file for v0.34.16; the build is
   scripted (`app/scripts/build-engine-macos.sh`), gave the same bytes in
   every run on the toolchain it is pinned for (five runs in five folders on
   2026-11-23; another Xcode is expected to give other bytes, and staging

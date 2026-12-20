@@ -61,7 +61,7 @@ AInodes on easybtx.com is a number, self-reported, and can be turned off.
 | A client that holds a model shares it within limits its owner sets | Never listens, never shares | Sharing changes what the app promises its user. It waits for a design accepted first (see below) |
 | The engine is given a chain name (`-pwcchain=main`) and records what hosts say about themselves | No chain name | With a chain name on both sides, the engine asks its host for other addresses at every 5-second visit and contacts what it is given. That would break line 3. Reported upstream as [btxchain/btx#946](https://github.com/btxchain/btx/issues/946); the flag stays out until upstream offers observation without it ([`app/ENGINE-CONTRACT.md`](../app/ENGINE-CONTRACT.md)) |
 | Every known host is handed to the engine | One host at a time | A rule kept from the v0.34.15 engine, where two hosts for one model made downloads fail. The fix is in v0.34.16; handing over every host is a change of its own |
-| On the Mac, upstream's own release file | Built from upstream's tag by a pinned script | Upstream publishes no Mac file since v0.34.16. When it does again, AInode goes back to upstream's bytes |
+| On the Mac, upstream's own release file | Built from upstream's tag by a pinned script | Upstream published no Mac file for v0.34.16. v0.34.18 has one again (`btx-0.34.18-arm64-apple-darwin.tar.gz`, with `libexec/btx-modeld.real`), so the Mac's move to v0.34.18 is the step that goes back to upstream's bytes |
 
 ## What is deliberately not built
 
