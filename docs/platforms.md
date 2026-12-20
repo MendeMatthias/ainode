@@ -8,10 +8,12 @@ Windows app runs upstream's Linux helper inside WSL2 (`docs/windows.md`).
 
 Apple Silicon, macOS 13+. The app bundles `btx-modeld` and llama.cpp's
 `llama-server`. Up to 0.8.4 the helper was upstream's own v0.34.15 file, byte
-for byte, with an OpenSSL 3.5.9 CLI beside it (E1). From the v0.34.16 engine
-on, upstream publishes no Mac file: the helper is built by
+for byte, with an OpenSSL 3.5.9 CLI beside it (E1). For the v0.34.16 engine
+upstream published no Mac file: the helper is built by
 `app/scripts/build-engine-macos.sh` from upstream's tag and staged only with
-its pinned sha256, and no OpenSSL tool is bundled. Signed and notarized
+its pinned sha256, and no OpenSSL tool is bundled. The pins name v0.34.18
+now; that helper's sha256 is still to be measured on the Mac, and upstream
+has a Mac file again for v0.34.18. Signed and notarized
 since 0.5.0 (`app/scripts/release-macos.sh`, `docs/SIGNING.md`): every bundled
 Mach-O is Developer ID signed with the hardened runtime, which changes
 `btx-modeld`'s signature bytes, so the installed helper does not have the
@@ -39,10 +41,12 @@ given to the engine on Debian 13).
 `app/scripts/release-linux.sh` makes a `.deb` and an AppImage from the same
 code as the Mac app.
 
-- **Engine:** upstream's `btx-0.34.16-x86_64-linux-gnu.tar.gz` (pinned
-  `9bbfff06…932b`): `libexec/btx-modeld.real`, bytes unmodified, plus the
-  six libraries it needs from the release's `lib/` (OpenSSL, SQLite, libgomp,
-  zlib, zstd). The app starts it with `LD_LIBRARY_PATH=<engine>/lib`, exactly
+- **Engine:** upstream's `btx-0.34.18-x86_64-linux-gnu.tar.gz` (pinned
+  `b5e5703e…e07d`, the final release, commit `6a971bc6`): `libexec/btx-modeld.real`,
+  bytes unmodified, plus the six libraries it needs from the release's `lib/`
+  (OpenSSL, SQLite, libgomp, zlib, zstd). Up to 0.9.4 it was v0.34.16; the
+  v0.34.18 helper needs the same glibc 2.38, GLIBCXX_3.4.32 and CXXABI_1.3.15
+  (read from the archive on 2026-12-20). The app starts it with `LD_LIBRARY_PATH=<engine>/lib`, exactly
   as upstream's own `bin/btx-modeld` wrapper does (`engine.rs` `helper_env`).
   New with v0.34.16: upstream no longer ships libstdc++ and libgcc_s, so the
   helper takes them from the computer and needs GLIBCXX_3.4.32 and

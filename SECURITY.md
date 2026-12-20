@@ -179,7 +179,7 @@ hear about it first.
   finished bundle (`app/scripts/check-bundle.sh`). On Linux and Windows the
   model helper is upstream's own file from upstream's release. On the Mac
   it is built by AInode from upstream's tag, the helper's sources untouched,
-  because upstream publishes no Mac file since v0.34.16; the build is
+  because upstream published no Mac file for v0.34.16; the build is
   scripted (`app/scripts/build-engine-macos.sh`), gave the same bytes in
   every run on the toolchain it is pinned for (five runs in five folders on
   2026-11-23; another Xcode is expected to give other bytes, and staging
