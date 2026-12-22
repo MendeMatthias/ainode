@@ -4,12 +4,13 @@ Collected on 2026-11-23. The staging scripts copy them into the engine folder
 (`stage.sh` here) and stop if a file's sha256 is not the one in `SHA256SUMS`.
 Upstream's Linux release archive carries no licence texts for the files AInode
 takes from it (checked: `btx-0.34.16-x86_64-linux-gnu.tar.gz` has none for
-BTX, OpenSSL, SQLite, libgomp, zlib or zstd, and neither has
-`btx-0.34.18-x86_64-linux-gnu.tar.gz`, checked 2026-12-20), so they come from
+BTX, OpenSSL, SQLite, libgomp, zlib or zstd, and neither have those of
+v0.34.18 and v0.34.19, checked 2026-12-20 and 2026-12-22), so they come from
 these sources. Every file below that is taken from upstream's tree is
-byte-identical at v0.34.18 (`6a971bc6190155bb3204bcf7fdac9389916c31a4`):
-`git diff v0.34.16 v0.34.18` is empty for each (2026-12-20). The v0.34.18
-archive's OpenSSL is 3.5.5 and its SQLite 3.46.1, as in v0.34.16's.
+byte-identical at v0.34.18 (`6a971bc6190155bb3204bcf7fdac9389916c31a4`) and
+at v0.34.19 (`fe4b8025edf8dbdb507780eb18e61691c1622b97`): compared file by
+file on 2026-12-20 and 2026-12-22. The v0.34.19 archive's OpenSSL is 3.5.5,
+as in the two before it.
 
 | File | Taken from | Checked |
 |---|---|---|

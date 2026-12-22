@@ -1,13 +1,12 @@
 # AInode app: engine contract
 
 The app is a thin, honest shell around **upstream's own** `btx-modeld`
-(btxchain/btx v0.34.18) plus a local llama.cpp runtime for chat. On Linux
+(btxchain/btx v0.34.19) plus a local llama.cpp runtime for chat. On Linux
 and Windows the helper is upstream's own file from upstream's archive. On
-the Mac upstream published no archive for v0.34.16, so the helper is built
-by AInode from upstream's tag with the helper's sources untouched
-(`scripts/build-engine-macos.sh`); for v0.34.18 that build's sha256 is not
-measured yet (`stage-engine.sh` stops until the Mac pins it), and upstream
-has a macOS archive again. It never reimplements the model network.
+the Mac upstream's own file needs macOS 27 (v0.34.18 and v0.34.19; v0.34.16
+had none), so the helper is built by AInode from upstream's tag, for macOS 13
+and later, with the helper's sources untouched
+(`scripts/build-engine-macos.sh`). It never reimplements the model network.
 The facts below were observed on 2026-10-12 against v0.34.15
 (`docs/experiments.md`) and again on 2026-11-23 against v0.34.16
 (`docs/modelnet/1-engine-move.md`); where the two differ, it says so.
@@ -16,7 +15,9 @@ result keys (no quoted key or RPC name in the helper's sources at v0.34.16
 is gone at v0.34.18; `getmodelnetworkinfo` gained `cloud_storage_busy`, which
 the app does not read), and helpers of the two versions exchange models in
 both directions and open each other's stores (measured 2026-12-05 against
-the pre-release and 2026-12-20 against the final tag).
+the pre-release and 2026-12-20 against the final tag). v0.34.19 changed none
+of them either (no quoted key or RPC name of v0.34.18 is gone, compared in
+the helper's sources on 2026-12-22).
 
 ## Product rules (non-negotiable)
 
@@ -34,7 +35,7 @@ the pre-release and 2026-12-20 against the final tag).
 
 | File | Source | Why |
 |---|---|---|
-| `btx-modeld` | built by `scripts/build-engine-macos.sh` from upstream v0.34.18 (commit `6a971bc6…`), sha256 pinned in `stage-engine.sh` for one toolchain (not measured yet for v0.34.18; v0.34.16's was `258da6e4…0876`). That is the staged file: the release's Developer ID signing changes its signature bytes, so the helper in an installed app has another sha256 | the model network. Statically links OpenSSL 3.5.9; mints its ML-DSA-44 identity in-process, so no OpenSSL tool is bundled (E1 is fixed upstream, btxchain/btx#228) |
+| `btx-modeld` | built by `scripts/build-engine-macos.sh` from upstream v0.34.19 (commit `fe4b8025…`), sha256 `f3f2c3a3…c0c6` on the toolchain pinned in `stage-engine.sh`. That is the staged file: the release's Developer ID signing changes its signature bytes, so the helper in an installed app has another sha256 | the model network. Statically links OpenSSL 3.5.9; mints its ML-DSA-44 identity in-process, so no OpenSSL tool is bundled (E1 is fixed upstream, btxchain/btx#228) |
 | `btx-modeld.BUILD-MANIFEST.json` | written by that script | what the helper was built from: commit, tree, every input's sha256, the toolchain, the flags, and the three deviations outside the helper's sources |
 | `LICENSE-btx.txt`, `LICENSE-openssl.txt`, `licenses/` | `scripts/licenses/` (sources and sha256: `PROVENANCE.md` there) | the licence texts of the helper, of OpenSSL, and of the libraries compiled into the helper; on Linux and Windows also of the libraries in `lib/` |
 | `llama/` | llama.cpp `b11559` macOS arm64 (MIT): `llama-server` + its dylibs | local chat. Upstream's `generatemodel` is one-shot, reloads the model per call, and returns llama-cli's banner as text with current llama.cpp (E18) |
@@ -42,13 +43,13 @@ the pre-release and 2026-12-20 against the final tag).
 | `hosts.json` | ours | bootstrap `host:port` list. **Empty until the first public host exists.** |
 
 Linux (`scripts/stage-engine-linux.sh`): the helper is upstream's
-`libexec/btx-modeld.real` from `btx-0.34.18-x86_64-linux-gnu.tar.gz`
-(`b5e5703e…e07d`, commit `6a971bc6…`), bytes unmodified, and llama.cpp's
+`libexec/btx-modeld.real` from `btx-0.34.19-x86_64-linux-gnu.tar.gz`
+(`47fb6570…2544`, commit `fe4b8025…`), bytes unmodified, and llama.cpp's
 Ubuntu Vulkan x64 build, plus `lib/`: the six libraries the helper links
 from its release (OpenSSL, SQLite, libgomp, zlib, zstd), passed as
 `LD_LIBRARY_PATH` to the helper only. Since v0.34.16 the helper takes
 libstdc++ and libgcc_s from the computer (GLIBCXX_3.4.32, CXXABI_1.3.15:
-Ubuntu 24.04, Debian 13); v0.34.18 needs the same.
+Ubuntu 24.04, Debian 13); v0.34.19 needs the same.
 `MANIFEST.json` says `"platform": "linux-x86_64"`.
 
 ## Paths
