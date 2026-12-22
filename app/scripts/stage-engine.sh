@@ -12,7 +12,7 @@
 # of the bytes we actually ship, so a reviewer can re-derive every file.
 #
 # The model helper (btx-modeld) is built here from upstream's tag, because
-# upstream published no macOS archive for v0.34.16: build-engine-macos.sh,
+# upstream's own macOS file needs macOS 27: build-engine-macos.sh,
 # sources of the helper untouched, checked against the sha256 pinned below.
 #
 # Network: llama.cpp's github.com release asset, and what build-engine-macos.sh
@@ -26,22 +26,14 @@ APP_DIR=$(cd "$(dirname "$0")/.." && pwd)
 OUT="$APP_DIR/src-tauri/resources/engine"
 
 # ── Pins ────────────────────────────────────────────────────────────────────
-# The helper: upstream v0.34.18, built by scripts/build-engine-macos.sh (which
+# The helper: upstream v0.34.19, built by scripts/build-engine-macos.sh (which
 # pins the commit, the tree, OpenSSL and LLVM OpenMP itself). BTX_HELPER_SHA256
-# is the sha256 of the file that script writes.
+# is the sha256 of the file that script writes. NOT MEASURED YET: until two
+# builds agree, staging stops at the placeholder.
 #
-# NOT MEASURED YET FOR v0.34.18. The pins moved on the Windows PC, which
-# cannot build the Mac helper, so BTX_HELPER_SHA256 below is a placeholder
-# and this script stops at it with the steps to take. On the Mac: run
-# build-engine-macos.sh twice in two fresh folders, see that both runs
-# agree, read the BUILD-MANIFEST.json, then set BTX_HELPER_SHA256 and
-# BTX_HELPER_TOOLCHAIN in a commit of their own. (v0.34.16's helper, the
-# one AInode 0.9.4 ships, was 258da6e4037a0493c128c4b674d348c4e0f1d7cbe30e41bfcbed0ee4b1ed0876,
-# measured on 2026-11-23: three runs from scratch in three different folders,
-# lab/evidence/2026-11-23/modelnet-engine/prepare/.) v0.34.18 also has an
-# upstream macOS archive again (btx-0.34.18-arm64-apple-darwin.tar.gz, with
-# libexec/btx-modeld.real); taking the helper from it instead of building
-# it is the Mac's choice to make (docs/DIRECTION.md).
+# Upstream's own Mac archive (btx-0.34.19-arm64-apple-darwin.tar.gz, with
+# libexec/btx-modeld.real) is not used: that file is built for macOS 27.0 and
+# later, and AInode runs on macOS 13 and later (docs/DIRECTION.md).
 #
 # The hash holds for ONE toolchain, the one named in BTX_HELPER_TOOLCHAIN.
 # Another Xcode or cmake gives other bytes from the same source. When that
@@ -49,9 +41,9 @@ OUT="$APP_DIR/src-tauri/resources/engine"
 # build-engine-macos.sh twice in two fresh folders, see that both runs agree,
 # read the BUILD-MANIFEST.json, and change the pin and the toolchain line in
 # a commit of their own.
-BTX_TAG=v0.34.18
-BTX_COMMIT=6a971bc6190155bb3204bcf7fdac9389916c31a4
-BTX_HELPER_SHA256=not-measured-yet-for-v0.34.18-build-it-twice-on-the-Mac
+BTX_TAG=v0.34.19
+BTX_COMMIT=fe4b8025edf8dbdb507780eb18e61691c1622b97
+BTX_HELPER_SHA256=not-measured-yet-for-v0.34.19-build-it-twice-on-the-Mac
 BTX_HELPER_TOOLCHAIN="macOS 27.2.1, Xcode 27.2 (Apple clang 21.0.0), cmake 4.4.2"
 
 LLAMA_TAG=b11559
@@ -227,7 +219,7 @@ for f in "$STAGE"/llama/*; do
 done
 
 # ── Install + prove ─────────────────────────────────────────────────────────
-# `engine` is what the app shows in Status ("BTX v0.34.18 engine, built by
+# `engine` is what the app shows in Status ("BTX v0.34.19 engine, built by
 # AInode from upstream's source"): the tag pinned above, never a second copy
 # kept by hand in the interface (engine.rs `bundled`, a test reads this line).
 jq -s --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --arg btx "$BTX_TAG" \

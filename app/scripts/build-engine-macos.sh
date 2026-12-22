@@ -10,8 +10,10 @@
 #
 # Why this exists: upstream published no macOS archive for v0.34.16 (Linux
 # x86_64 only), so stage-engine.sh has nothing to take the Mac helper from.
-# (v0.34.18 has one again, btx-0.34.18-arm64-apple-darwin.tar.gz with
-# libexec/btx-modeld.real; moving the Mac to it is a step of its own.)
+# (v0.34.18 and v0.34.19 have one again, but its libexec/btx-modeld.real is
+# built for macOS 27.0 and later (LC_BUILD_VERSION minos 27.0, read
+# 2026-12-22), and AInode runs on macOS 13 and later. So the Mac helper is
+# still built here, for MACOS_MIN below.)
 # stage-engine.sh runs this script when its cache holds no built helper, and
 # accepts the result only if its sha256 is the one pinned there.
 # It signs nothing. It builds one file, DIR/btx-modeld, and writes beside it
@@ -37,7 +39,7 @@
 # cmake/SwapNet.cmake for every configuration (src/CMakeLists.txt), and that
 # file requires Python >= 3.11 with its headers and `cryptography`, because
 # btxd embeds Python (upstream tests it with cryptography 51.0.1 and cffi
-# 2.1.1 at v0.34.18, contrib/swapnet/requirements-tested-runtime.txt; the
+# 2.1.1 at v0.34.19, contrib/swapnet/requirements-tested-runtime.txt; the
 # check SwapNet.cmake runs did not change from v0.34.16). btx-modeld does not
 # use SwapNet. There is no cmake
 # option that turns it off. So, unless --python names a suitable interpreter,
@@ -50,19 +52,20 @@
 set -euo pipefail
 
 # ── Pins ────────────────────────────────────────────────────────────────────
-# v0.34.18, upstream's final release (the tag was moved to this commit on
-# 2026-12-15). Commit, tree and time read from a clone of btxchain/btx; the
-# tarball's sha256 measured on the Windows PC on 2026-12-20 (two downloads,
-# the same bytes). Not built from these pins yet: that needs the Mac.
-BTX_TAG=v0.34.18
-BTX_COMMIT=6a971bc6190155bb3204bcf7fdac9389916c31a4
-BTX_TREE=d779be4eccdd154faea3b2ea97800faa59be7730
+# v0.34.19, which upstream marks a pre-release ("review binaries", not on
+# its main branch, btxchain/btx#1492). Commit, tree and time read from
+# GitHub's API; the tarball's sha256 measured on the Mac on 2026-12-22 (two
+# downloads, the same bytes). If upstream moves the tag (it moved v0.34.18's),
+# these pins still name this commit and the staging stops on a mismatch.
+BTX_TAG=v0.34.19
+BTX_COMMIT=fe4b8025edf8dbdb507780eb18e61691c1622b97
+BTX_TREE=610c41ba2da4d2012a9d50b6689a44d62191ffb5
 BTX_TARBALL_URL=https://github.com/btxchain/btx/archive/$BTX_COMMIT.tar.gz
-BTX_TARBALL_SHA256=56fd7c6b8cfda5e42eef7ceeb7d969fe08cd64a3e37f95be6519d8bfeee6bbeb
-BTX_VERSION_LINE="btx-modeld v0.34.18"
+BTX_TARBALL_SHA256=19cd1f20ae02d83694868f86a4953574181ba7c8937ab8a954ea1ac52e92f016
+BTX_VERSION_LINE="btx-modeld v0.34.19"
 # The commit's own time (git log -1 --format=%ct). Used as SOURCE_DATE_EPOCH so
 # that no build date goes into the binary (OpenSSL's "built on" string).
-BTX_COMMIT_TIME=1797343734
+BTX_COMMIT_TIME=1797930664
 
 OPENSSL_VERSION=3.5.9
 OPENSSL_ARCHIVE=openssl-$OPENSSL_VERSION.tar.gz

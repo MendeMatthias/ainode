@@ -37,16 +37,16 @@ APP_DIR=$(cd "$(dirname "$0")/.." && pwd)
 OUT=${AINODE_ENGINE_OUT:-"$APP_DIR/src-tauri/resources/engine"}
 
 # ── Pins ────────────────────────────────────────────────────────────────────
-# Upstream's v0.34.18 Linux archive (the final release, commit 6a971bc6; the
-# tag and the archives were re-cut on 2026-12-15; the release's
-# btx-release-manifest.json names that commit, and the helper in this archive
-# carries it and says `btx-modeld v0.34.18`). The sha256 is the line in
+# Upstream's v0.34.19 Linux archive (commit fe4b8025). Upstream marks that
+# release a pre-release ("review binaries", btxchain/btx#1492); its
+# btx-release-manifest.json names that commit. The sha256 is the line in
 # upstream's SHA256SUMS on the release (not signed by upstream) and GitHub's
-# own digest of the asset, checked against the downloaded file on 2026-12-20.
-BTX_TAG=v0.34.18
+# own digest of the asset, checked against the downloaded file on 2026-12-22.
+# If upstream cuts the archives again, this pin stops the staging.
+BTX_TAG=v0.34.19
 BTX_ARCHIVE=btx-${BTX_TAG#v}-x86_64-linux-gnu.tar.gz
 BTX_URL=https://github.com/btxchain/btx/releases/download/$BTX_TAG/$BTX_ARCHIVE
-BTX_SHA256=b5e5703e877b0dd162d390eea60ec5c7b58d70059a6943835926b0b1b593e07d
+BTX_SHA256=47fb6570802ad755131c95c4e4d770a21ca1e4e91b3da15cbdfcdddb32342544
 BTX_ROOT=btx-${BTX_TAG#v}
 BTX_MEMBER=$BTX_ROOT/libexec/btx-modeld.real
 # What the helper must find in the archive's lib/ (measured on the archive):
@@ -62,9 +62,9 @@ LLAMA_SHA256=3c864ef7eaac254b179a52cfc648ea5b31bcea67e3523710acc6828f44e12d9e
 # helper already needs 2.38 (Ubuntu 24.04, Debian 13 and newer).
 GLIBC_MAX=2.38
 # The newest libstdc++ symbol versions the helper and its lib/ may need from
-# the computer: what Ubuntu 24.04's libstdc++6 (GCC 14) provides. The v0.34.16
-# and v0.34.18 helpers need GLIBCXX_3.4.32 and CXXABI_1.3.15 (and glibc
-# 2.38), measured on both archives.
+# the computer: what Ubuntu 24.04's libstdc++6 (GCC 14) provides. The helpers
+# from v0.34.16 to v0.34.19 need GLIBCXX_3.4.32 and CXXABI_1.3.15 (and glibc
+# 2.38), measured on each archive AInode pinned.
 GLIBCXX_MAX=3.4.33
 CXXABI_MAX=1.3.15
 # Libraries a staged binary may take from the computer rather than the
@@ -204,7 +204,7 @@ for f in "$STAGE"/llama/*; do
 done
 
 # ── Install + prove ─────────────────────────────────────────────────────────
-# `engine` is what the app shows in Status ("BTX v0.34.18 engine, upstream's
+# `engine` is what the app shows in Status ("BTX v0.34.19 engine, upstream's
 # file unmodified"): the tag pinned above (engine.rs `bundled`).
 jq -s --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --arg btx "$BTX_TAG" \
   '{schema:1, platform:"linux-x86_64", generated_at:$at, generator:"app/scripts/stage-engine-linux.sh", engine:{btx_version:$btx, helper:"upstream-unmodified"}, files:.}' \
