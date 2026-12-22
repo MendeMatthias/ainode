@@ -9,7 +9,7 @@ SHA-256 of each download:
 
 ## A newer engine
 - **AInode now runs upstream BTX's model engine v0.34.19** (before: v0.34.16). Upstream marks v0.34.19 as a pre-release: it is still in review on their side and not on their main branch. They say consensus is unchanged; AInode has no node and no wallet, so that part does not touch it.
-- **Why not v0.34.18:** a model host running v0.34.18 made downloads stall, and we reported it (btxchain/btx#1588). v0.34.19 has the fix. We measured it on one Mac with a 2.1 GB test file: with v0.34.18 on both sides it was not finished after 5 minutes, with v0.34.19 on both sides it took 49 seconds. No AInode was ever published with v0.34.18.
+- **Why not v0.34.18:** a model host running v0.34.18 made downloads stall, and we reported it (btxchain/btx#1588). v0.34.19 has the fix. We measured it on one busy Mac with a 2.1 GB test file: with v0.34.18 on both sides it was not finished after 5 minutes, with v0.34.19 on both sides it finished in all four runs, in 49 to 130 seconds. No AInode was ever published with v0.34.18.
 - **It works with today's model host.** The host runs v0.34.16. AInode 0.9.5's engine fetched a model from it and the file is byte for byte the one in the catalog.
 
 ## What leaves your computer
