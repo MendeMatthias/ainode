@@ -187,8 +187,8 @@ hear about it first.
   it is built by AInode from upstream's tag, the helper's sources untouched,
   because upstream's own Mac file needs macOS 27 or later; the build is
   scripted (`app/scripts/build-engine-macos.sh`), gave the same bytes in
-  every run on the toolchain it is pinned for (five runs in five folders on
-  2026-11-23; another Xcode is expected to give other bytes, and staging
+  every run on the toolchain it is pinned for (two runs in two folders on
+  2026-12-22; another Xcode is expected to give other bytes, and staging
   stops on any helper that does not have the pinned sha256), and
   its manifest ships inside the app
   (`resources/engine/btx-modeld.BUILD-MANIFEST.json`). Three things outside

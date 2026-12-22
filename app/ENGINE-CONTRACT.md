@@ -35,7 +35,7 @@ the helper's sources on 2026-12-22).
 
 | File | Source | Why |
 |---|---|---|
-| `btx-modeld` | built by `scripts/build-engine-macos.sh` from upstream v0.34.19 (commit `fe4b8025…`), sha256 not measured yet, on the toolchain pinned in `stage-engine.sh`. That is the staged file: the release's Developer ID signing changes its signature bytes, so the helper in an installed app has another sha256 | the model network. Statically links OpenSSL 3.5.9; mints its ML-DSA-44 identity in-process, so no OpenSSL tool is bundled (E1 is fixed upstream, btxchain/btx#228) |
+| `btx-modeld` | built by `scripts/build-engine-macos.sh` from upstream v0.34.19 (commit `fe4b8025…`), sha256 `f3f2c3a3…c0c6` on the toolchain pinned in `stage-engine.sh`. That is the staged file: the release's Developer ID signing changes its signature bytes, so the helper in an installed app has another sha256 | the model network. Statically links OpenSSL 3.5.9; mints its ML-DSA-44 identity in-process, so no OpenSSL tool is bundled (E1 is fixed upstream, btxchain/btx#228) |
 | `btx-modeld.BUILD-MANIFEST.json` | written by that script | what the helper was built from: commit, tree, every input's sha256, the toolchain, the flags, and the three deviations outside the helper's sources |
 | `LICENSE-btx.txt`, `LICENSE-openssl.txt`, `licenses/` | `scripts/licenses/` (sources and sha256: `PROVENANCE.md` there) | the licence texts of the helper, of OpenSSL, and of the libraries compiled into the helper; on Linux and Windows also of the libraries in `lib/` |
 | `llama/` | llama.cpp `b11559` macOS arm64 (MIT): `llama-server` + its dylibs | local chat. Upstream's `generatemodel` is one-shot, reloads the model per call, and returns llama-cli's banner as text with current llama.cpp (E18) |

@@ -28,8 +28,8 @@ OUT="$APP_DIR/src-tauri/resources/engine"
 # ── Pins ────────────────────────────────────────────────────────────────────
 # The helper: upstream v0.34.19, built by scripts/build-engine-macos.sh (which
 # pins the commit, the tree, OpenSSL and LLVM OpenMP itself). BTX_HELPER_SHA256
-# is the sha256 of the file that script writes. NOT MEASURED YET: until two
-# builds agree, staging stops at the placeholder.
+# is the sha256 of the file that script writes, measured on 2026-12-22: two
+# builds in two fresh folders gave the same bytes.
 #
 # Upstream's own Mac archive (btx-0.34.19-arm64-apple-darwin.tar.gz, with
 # libexec/btx-modeld.real) is not used: that file is built for macOS 27.0 and
@@ -43,8 +43,10 @@ OUT="$APP_DIR/src-tauri/resources/engine"
 # a commit of their own.
 BTX_TAG=v0.34.19
 BTX_COMMIT=fe4b8025edf8dbdb507780eb18e61691c1622b97
-BTX_HELPER_SHA256=not-measured-yet-for-v0.34.19-build-it-twice-on-the-Mac
-BTX_HELPER_TOOLCHAIN="macOS 27.2.1, Xcode 27.2 (Apple clang 21.0.0), cmake 4.4.2"
+BTX_HELPER_SHA256=f3f2c3a365052b38e70605b6cedf1832e24a7b35384a9c3b49705e3cd01cc0c6
+# Where Xcode is another version, DEVELOPER_DIR=/Library/Developer/CommandLineTools
+# picks the Command Line Tools for both the compiler and the SDK.
+BTX_HELPER_TOOLCHAIN="macOS 27.2.1, Command Line Tools 27.2 (Apple clang 21.0.0), cmake 4.5.1"
 
 LLAMA_TAG=b11559
 LLAMA_ARCHIVE=llama-$LLAMA_TAG-bin-macos-arm64.tar.gz
