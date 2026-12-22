@@ -8,10 +8,14 @@
 #                                 [--jobs N] [--no-probe]
 #   scripts/build-engine-macos.sh --verify FILE     # only check a helper built earlier
 #
-# Why this exists: upstream publishes no macOS archive for v0.34.16 or later
-# (Linux x86_64 only), so stage-engine.sh has nothing to take the Mac helper
-# from. stage-engine.sh runs this script when its cache holds no built
-# helper, and accepts the result only if its sha256 is the one pinned there.
+# Why this exists: upstream published no macOS archive for v0.34.16 (Linux
+# x86_64 only), so stage-engine.sh has nothing to take the Mac helper from.
+# (v0.34.18 and v0.34.19 have one again, but its libexec/btx-modeld.real is
+# built for macOS 27.0 and later (LC_BUILD_VERSION minos 27.0, read
+# 2026-12-22), and AInode runs on macOS 13 and later. So the Mac helper is
+# still built here, for MACOS_MIN below.)
+# stage-engine.sh runs this script when its cache holds no built helper, and
+# accepts the result only if its sha256 is the one pinned there.
 # It signs nothing. It builds one file, DIR/btx-modeld, and writes beside it
 # DIR/BUILD-MANIFEST.json (the tag, the commit, every input's sha256, the
 # toolchain, the flags, and every deviation from upstream's tree) and the two
@@ -34,7 +38,10 @@
 # The one change outside the helper's sources (step 5): upstream includes
 # cmake/SwapNet.cmake for every configuration (src/CMakeLists.txt), and that
 # file requires Python >= 3.11 with its headers and `cryptography`, because
-# btxd embeds Python. btx-modeld does not use SwapNet. There is no cmake
+# btxd embeds Python (upstream tests it with cryptography 51.0.1 and cffi
+# 2.1.1 at v0.34.19, contrib/swapnet/requirements-tested-runtime.txt; the
+# check SwapNet.cmake runs did not change from v0.34.16). btx-modeld does not
+# use SwapNet. There is no cmake
 # option that turns it off. So, unless --python names a suitable interpreter,
 # that single include line is commented out in the extracted copy, and the
 # manifest records the exact diff. No file under src/modelnet and not
@@ -45,15 +52,20 @@
 set -euo pipefail
 
 # ── Pins ────────────────────────────────────────────────────────────────────
-BTX_TAG=v0.34.16
-BTX_COMMIT=074dac167c26c1e091198f691ed5727817dba88a
-BTX_TREE=f8c185ee84298f47043b4a6616f73bc1cc57c478
+# v0.34.19, which upstream marks a pre-release ("review binaries", not on
+# its main branch, btxchain/btx#1492). Commit, tree and time read from
+# GitHub's API; the tarball's sha256 measured on the Mac on 2026-12-22 (two
+# downloads, the same bytes). If upstream moves the tag (it moved v0.34.18's),
+# these pins still name this commit and the staging stops on a mismatch.
+BTX_TAG=v0.34.19
+BTX_COMMIT=fe4b8025edf8dbdb507780eb18e61691c1622b97
+BTX_TREE=610c41ba2da4d2012a9d50b6689a44d62191ffb5
 BTX_TARBALL_URL=https://github.com/btxchain/btx/archive/$BTX_COMMIT.tar.gz
-BTX_TARBALL_SHA256=72c571df7b92dd8cb81171d0b514ded7ecf27a1ed7e5bf04b406953d58368b75
-BTX_VERSION_LINE="btx-modeld v0.34.16"
+BTX_TARBALL_SHA256=19cd1f20ae02d83694868f86a4953574181ba7c8937ab8a954ea1ac52e92f016
+BTX_VERSION_LINE="btx-modeld v0.34.19"
 # The commit's own time (git log -1 --format=%ct). Used as SOURCE_DATE_EPOCH so
 # that no build date goes into the binary (OpenSSL's "built on" string).
-BTX_COMMIT_TIME=1794722053
+BTX_COMMIT_TIME=1797930664
 
 OPENSSL_VERSION=3.5.9
 OPENSSL_ARCHIVE=openssl-$OPENSSL_VERSION.tar.gz

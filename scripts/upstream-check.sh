@@ -8,8 +8,8 @@
 set -euo pipefail
 
 REPO=btxchain/btx
-PINNED_TAG=v0.34.16
-PINNED_COMMIT=074dac16
+PINNED_TAG=v0.34.19
+PINNED_COMMIT=fe4b8025
 WATCH=(225 226 227)
 
 latest=$(gh release view --repo "$REPO" --json tagName --jq .tagName)

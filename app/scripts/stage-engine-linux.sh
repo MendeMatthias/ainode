@@ -37,13 +37,16 @@ APP_DIR=$(cd "$(dirname "$0")/.." && pwd)
 OUT=${AINODE_ENGINE_OUT:-"$APP_DIR/src-tauri/resources/engine"}
 
 # ── Pins ────────────────────────────────────────────────────────────────────
-# Upstream's v0.34.16 Linux archive. The sha256 is the line in upstream's
-# SHA256SUMS on the release (not signed by upstream), checked against the
-# downloaded file on 2026-11-23.
-BTX_TAG=v0.34.16
+# Upstream's v0.34.19 Linux archive (commit fe4b8025). Upstream marks that
+# release a pre-release ("review binaries", btxchain/btx#1492); its
+# btx-release-manifest.json names that commit. The sha256 is the line in
+# upstream's SHA256SUMS on the release (not signed by upstream) and GitHub's
+# own digest of the asset, checked against the downloaded file on 2026-12-22.
+# If upstream cuts the archives again, this pin stops the staging.
+BTX_TAG=v0.34.19
 BTX_ARCHIVE=btx-${BTX_TAG#v}-x86_64-linux-gnu.tar.gz
 BTX_URL=https://github.com/btxchain/btx/releases/download/$BTX_TAG/$BTX_ARCHIVE
-BTX_SHA256=9bbfff065299b3d6e863ecdeb0e54917788c1c0395cfa1d2b61bc40bf364932b
+BTX_SHA256=47fb6570802ad755131c95c4e4d770a21ca1e4e91b3da15cbdfcdddb32342544
 BTX_ROOT=btx-${BTX_TAG#v}
 BTX_MEMBER=$BTX_ROOT/libexec/btx-modeld.real
 # What the helper must find in the archive's lib/ (measured on the archive):
@@ -59,8 +62,9 @@ LLAMA_SHA256=3c864ef7eaac254b179a52cfc648ea5b31bcea67e3523710acc6828f44e12d9e
 # helper already needs 2.38 (Ubuntu 24.04, Debian 13 and newer).
 GLIBC_MAX=2.38
 # The newest libstdc++ symbol versions the helper and its lib/ may need from
-# the computer: what Ubuntu 24.04's libstdc++6 (GCC 14) provides. The v0.34.16
-# helper needs GLIBCXX_3.4.32 and CXXABI_1.3.15.
+# the computer: what Ubuntu 24.04's libstdc++6 (GCC 14) provides. The helpers
+# from v0.34.16 to v0.34.19 need GLIBCXX_3.4.32 and CXXABI_1.3.15 (and glibc
+# 2.38), measured on each archive AInode pinned.
 GLIBCXX_MAX=3.4.33
 CXXABI_MAX=1.3.15
 # Libraries a staged binary may take from the computer rather than the
@@ -200,7 +204,7 @@ for f in "$STAGE"/llama/*; do
 done
 
 # ── Install + prove ─────────────────────────────────────────────────────────
-# `engine` is what the app shows in Status ("BTX v0.34.16 engine, upstream's
+# `engine` is what the app shows in Status ("BTX v0.34.19 engine, upstream's
 # file unmodified"): the tag pinned above (engine.rs `bundled`).
 jq -s --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --arg btx "$BTX_TAG" \
   '{schema:1, platform:"linux-x86_64", generated_at:$at, generator:"app/scripts/stage-engine-linux.sh", engine:{btx_version:$btx, helper:"upstream-unmodified"}, files:.}' \
