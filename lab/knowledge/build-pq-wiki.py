@@ -23,7 +23,7 @@ def front(md):
     if not m:
         return {}, md
     meta = {}
-    for key in ("title", "slug", "category", "description"):
+    for key in ("title", "heading", "slug", "description"):
         k = re.search(rf'^{key}:\s*"?(.*?)"?\s*$', m.group(1), re.M)
         if k:
             meta[key] = k.group(1)
@@ -63,8 +63,10 @@ def pieces(text):
 docs = []
 for path in FILES:
     meta, body = front(git("show", f"{REF}:{path}"))
-    title = meta.get("title") or pathlib.Path(path).stem
-    url = f"https://postquantum.wiki/{meta.get('category', path.split('/')[-2])}/{meta.get('slug', pathlib.Path(path).stem)}"
+    # A category page (content/hubs/<category>.md) has a `heading` instead of a title. Every page
+    # is served at /<slug>; the category is not part of the address.
+    title = meta.get("title") or meta.get("heading") or pathlib.Path(path).stem
+    url = f"https://postquantum.wiki/{meta.get('slug', pathlib.Path(path).stem)}"
     if meta.get("description"):
         docs.append({"t": title, "x": meta["description"], "src": url})
     section = title
